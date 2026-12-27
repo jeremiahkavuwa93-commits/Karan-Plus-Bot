@@ -174,4 +174,7 @@ function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT
 function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+(w+l?Math.round(w/(w+l)*100):0)+"%";}
 function res(x){x?w++:l++;resText();beep(x?1000:400);}
 $("pairsBox").innerHTML=P.map(p=>"<div class='pair'><span>"+p[0]+"</span><span class='wait'>WAIT</span></div>").join("");
-</script></body></html>
+</script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
