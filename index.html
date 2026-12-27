@@ -2,6 +2,7 @@
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karan Plus Bot</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#071326"><link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#02150f;color:#fff;font-family:Arial;padding:10px;padding-bottom:112px;min-height:100vh;text-shadow:0 2px 6px #000}
@@ -30,14 +31,12 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 </style></head><body>
 <canvas id="bgCanvas"></canvas>
 <div id="introPage"><div class="botLogo big"></div><h1>KARAN PLUS BOT</h1><p>Real Forex • Smart Signals</p><p>Loading...</p></div>
-
 <div id="authPage" class="page"><div class="card" style="text-align:center">
 <div class="botLogo"></div><h1 id="authTitle">Create Account</h1><p id="authText">Create once, then login next time.</p>
 <input id="uname" placeholder="Your name"><input id="uemail" placeholder="Email / Username">
 <input id="upass" type="password" placeholder="Password">
 <label id="termsCheck"><input type="checkbox" id="acceptTerms" style="width:auto"> I accept <a href="#" onclick="showTerms('authPage');return false">Terms & Conditions</a></label>
 <button class="start" id="authBtn" onclick="authAction()">CREATE ACCOUNT</button><p id="authMsg"></p></div></div>
-
 <div id="homePage" class="page">
 <div class="card" style="flex:0"><div class="headRow"><div class="botLogo small"></div>
 <div><h1 style="margin:0">KARAN PLUS BOT</h1><div>● Online • Real Forex • No OTC</div><p id="welcomeText" style="margin:4px 0"></p></div></div></div>
@@ -48,7 +47,6 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 <p id="statusText" style="text-align:center;font-weight:bold">Tap START BOT</p>
 <div class="row"><button id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
 <button onclick="scan()">SCAN NOW</button></div></div></div>
-
 <div id="signalsPage" class="page"><div class="card" id="signalBox"><div class="botLogo"></div>Waiting for signal<br><span class="wait">WAIT</span></div></div>
 <div id="scannerPage" class="page"><div class="card"><h2>📡 Market Scanner</h2><div id="pairsBox"></div></div></div>
 <div id="journalPage" class="page"><div class="card"><h2>📒 Journal</h2>
@@ -71,7 +69,6 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 <p>5. Real market data, not OTC. Data can delay when market closed.</p>
 <p>6. Account saved on this device only.</p><p>7. Using this bot means you accept these terms.</p>
 <button class="start" onclick="backFromTerms()">← BACK</button></div></div>
-
 <div class="bottom" id="bottomBar">
 <span data-p="homePage" class="on" onclick="go('homePage',this)"><b>🏠</b>Home</span>
 <span onclick="go('signalsPage',this)"><b>📶</b>Signals</span>
@@ -79,7 +76,6 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 <span onclick="go('journalPage',this)"><b>📒</b>Journal</span>
 <span onclick="go('profilePage',this)"><b>👤</b>Profile</span>
 <span onclick="go('settingsPage',this)"><b>⚙️</b>Settings</span></div>
-
 <script>
 const $=id=>document.getElementById(id);
 const cv=$("bgCanvas"),ctx=cv.getContext("2d");let W,H,nodes=[],candles=[];
@@ -174,7 +170,5 @@ function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT
 function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+(w+l?Math.round(w/(w+l)*100):0)+"%";}
 function res(x){x?w++:l++;resText();beep(x?1000:400);}
 $("pairsBox").innerHTML=P.map(p=>"<div class='pair'><span>"+p[0]+"</span><span class='wait'>WAIT</span></div>").join("");
-</script>
-  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
-</body>
-</html>
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
