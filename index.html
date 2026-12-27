@@ -2,44 +2,40 @@
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karan Plus Bot</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#071326"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071326">
+<link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#02150f;color:#fff;font-family:Arial;padding:10px;padding-bottom:112px;min-height:100vh;text-shadow:0 2px 6px #000}
-#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(circle at 50% 20%,#0a6b45,#02150f 75%)}
-.card{background:rgba(4,40,28,.52);backdrop-filter:blur(5px);border:1px solid rgba(0,255,136,.85);border-radius:22px;padding:22px;margin:10px 0;font-size:18px;box-shadow:0 0 24px rgba(0,255,136,.28)}
-.page{display:none;min-height:calc(100vh - 124px)}.page.active{display:flex;flex-direction:column}.page .card{flex:1}
-h1{color:#00ff88}button{border:0;border-radius:15px;padding:17px;font-weight:bold;width:100%;margin:6px 0;font-size:17px;position:relative;z-index:5}
-input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #00ff88;background:rgba(0,0,0,.55);color:#fff;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 20%,#0a6b45,#02150f 75%);color:#fff;font-family:Arial;padding:10px;padding-bottom:112px;min-height:100vh}
+.card{background:rgba(4,40,28,.65);border:1px solid #00ff88;border-radius:22px;padding:22px;margin:10px 0;font-size:18px}
+.page{display:none}.page.active{display:block}
+h1{color:#00ff88}button{border:0;border-radius:15px;padding:17px;font-weight:bold;width:100%;margin:6px 0;font-size:17px}
+input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #00ff88;background:#000;color:#fff;font-size:16px}
 .start{background:#00e676;color:#002211;font-size:20px}.stop{background:#ff1744;color:#fff}
-.row{display:flex;gap:8px}.row button{background:rgba(7,61,43,.85);color:#d8ffe8}.row .on{background:#00e676;color:#002211}
-.pair{display:flex;justify-content:space-between;padding:16px;border-bottom:1px solid rgba(0,255,136,.45);font-size:18px}
+.row{display:flex;gap:8px}.row button{background:#073d2b;color:#d8ffe8}.row .on{background:#00e676;color:#002211}
+.pair{display:flex;justify-content:space-between;padding:16px;border-bottom:1px solid #00ff8866;font-size:18px}
 .call{color:#00ff88;font-weight:bold}.put{color:#ff6b6b;font-weight:bold}.wait{color:#ffd740;font-weight:bold}
-#signalBox{text-align:center;font-size:25px;line-height:1.7;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(3,31,22,.94);display:none;justify-content:space-around;padding:10px 4px 14px;text-align:center;font-size:13px;font-weight:bold;border-top:1px solid #00ff88;z-index:99}
-.bottom span{flex:1;padding:10px 2px;border-radius:14px;line-height:1.35}
-.bottom span b{font-size:24px;display:block}
-.bottom span.on{background:#00e676;color:#002211}
-#introPage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;text-align:center;pointer-events:none;padding-bottom:40px}
-#introPage h1{font-size:40px;margin:2px 0 4px;text-shadow:0 0 20px #00ff88}
-#introPage p{margin:3px;font-size:19px;font-weight:bold}
-.botLogo{width:110px;height:110px;margin:0 auto;filter:drop-shadow(0 0 18px #00ff88);animation:float 1.6s ease-in-out infinite alternate}
-.botLogo.big{width:205px;height:205px;margin:0}
-.botLogo.small{width:88px;height:88px;margin:0}
-@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
-.headRow{display:flex;align-items:center;gap:14px}a{color:#00ff88}.terms{line-height:1.65}
+#signalBox{text-align:center;font-size:25px;line-height:1.7}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#031f16;display:none;justify-content:space-around;padding:10px 4px;text-align:center;font-size:13px;z-index:99}
+.bottom span{flex:1;padding:10px 2px;border-radius:14px}.bottom span b{font-size:24px;display:block}.bottom span.on{background:#00e676;color:#002211}
+.logo{width:120px;height:120px;border-radius:28px;display:block;margin:0 auto}
+#intro{position:fixed;inset:0;background:#02150f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;text-align:center}
+a{color:#00ff88}
 </style></head><body>
-<canvas id="bgCanvas"></canvas>
-<div id="introPage"><div class="botLogo big"></div><h1>KARAN PLUS BOT</h1><p>Real Forex • Smart Signals</p><p>Loading...</p></div>
+
+<div id="intro"><img class="logo" src="icon-512.png"><h1>KARAN PLUS BOT</h1><p>Real Forex • Smart Signals</p><p>Loading...</p></div>
+
 <div id="authPage" class="page"><div class="card" style="text-align:center">
-<div class="botLogo"></div><h1 id="authTitle">Create Account</h1><p id="authText">Create once, then login next time.</p>
-<input id="uname" placeholder="Your name"><input id="uemail" placeholder="Email / Username">
+<img class="logo" src="icon-192.png"><h1 id="authTitle">Create Account</h1>
+<input id="uname" placeholder="Your name">
+<input id="uemail" placeholder="Email / Username">
 <input id="upass" type="password" placeholder="Password">
-<label id="termsCheck"><input type="checkbox" id="acceptTerms" style="width:auto"> I accept <a href="#" onclick="showTerms('authPage');return false">Terms & Conditions</a></label>
+<label id="termsCheck"><input type="checkbox" id="acceptTerms" style="width:auto"> I accept Terms</label>
 <button class="start" id="authBtn" onclick="authAction()">CREATE ACCOUNT</button><p id="authMsg"></p></div></div>
+
 <div id="homePage" class="page">
-<div class="card" style="flex:0"><div class="headRow"><div class="botLogo small"></div>
-<div><h1 style="margin:0">KARAN PLUS BOT</h1><div>● Online • Real Forex • No OTC</div><p id="welcomeText" style="margin:4px 0"></p></div></div></div>
+<div class="card" style="text-align:center"><img class="logo" src="icon-192.png">
+<h1>KARAN PLUS BOT</h1><div>● Online • Real Forex • No OTC</div><p id="welcomeText"></p></div>
 <div class="card"><div class="row" id="expBox">
 <button data-m="1" class="on">1 MIN</button><button data-m="3">3 MIN</button><button data-m="5">5 MIN</button></div>
 <button class="start" id="startBtn" onclick="startBot()">▶ START BOT</button>
@@ -47,23 +43,147 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 <p id="statusText" style="text-align:center;font-weight:bold">Tap START BOT</p>
 <div class="row"><button id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
 <button onclick="scan()">SCAN NOW</button></div></div></div>
-<div id="signalsPage" class="page"><div class="card" id="signalBox"><div class="botLogo"></div>Waiting for signal<br><span class="wait">WAIT</span></div></div>
+
+<div id="signalsPage" class="page"><div class="card" id="signalBox">Waiting for signal<br><span class="wait">WAIT</span></div></div>
 <div id="scannerPage" class="page"><div class="card"><h2>📡 Market Scanner</h2><div id="pairsBox"></div></div></div>
+
 <div id="journalPage" class="page"><div class="card"><h2>📒 Journal</h2>
 <div class="row"><button onclick="res(1)">✅ WIN</button><button onclick="res(0)">❌ LOSS</button></div>
-<p id="journalText" style="text-align:center;font-size:21px">Wins 0 • Losses 0 • Accuracy 0%</p></div></div>
+<p id="journalText" style="text-align:center">Wins 0 • Losses 0 • Accuracy 0%</p></div></div>
+
 <div id="profilePage" class="page"><div class="card" style="text-align:center">
-<div class="botLogo"></div><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
-<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v2.7</p>
-<button onclick="showTerms('profilePage')">📜 TERMS & CONDITIONS</button>
+<img class="logo" src="icon-192.png"><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
+<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v3.0</p>
 <button class="stop" onclick="logout()">LOGOUT</button></div></div>
+
 <div id="settingsPage" class="page"><div class="card"><h2>⚙️ Settings</h2>
 <p id="setText">Expiry: 1 min • Sound: ON</p>
 <button onclick="toggleSound()">TOGGLE SOUND</button>
 <button onclick="w=l=0;resText()">RESET JOURNAL</button>
-<button onclick="showTerms('settingsPage')">📜 TERMS & CONDITIONS</button>
+<p>Signals only, no profit guaranteed. Trading is risky, test on demo first.</p>
 <button class="stop" onclick="logout()">LOGOUT</button></div></div>
-<div id="termsPage" class="page"><div class="card terms"><h2>📜 Terms & Conditions</h2>
-<p>1. Signals only, no profit guaranteed.</p><p>2. Trading is risky, you can lose money.</p>
-<p>3. Test on demo first.</p><p>4. You are responsible for your trades.</p>
-<p>5
+
+<div class="bottom" id="bottomBar">
+<span data-p="homePage" class="on" onclick="go('homePage',this)"><b>🏠</b>Home</span>
+<span onclick="go('signalsPage',this)"><b>📶</b>Signals</span>
+<span onclick="go('scannerPage',this)"><b>📡</b>Scanner</span>
+<span onclick="go('journalPage',this)"><b>📒</b>Journal</span>
+<span onclick="go('profilePage',this)"><b>👤</b>Profile</span>
+<span onclick="go('settingsPage',this)"><b>⚙️</b>Settings</span></div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var P=[["EUR/USD","EURUSD=X"],["GBP/USD","GBPUSD=X"],["USD/JPY","JPY=X"],["AUD/USD","AUDUSD=X"],["EUR/JPY","EURJPY=X"],["GBP/JPY","GBPJPY=X"],["XAU/USD","GC=F"],["BTC/USD","BTC"],["ETH/USD","ETH"]];
+var expiry=1,timer=null,sound=true,w=0,l=0,running=false;
+var user=null;try{user=JSON.parse(localStorage.getItem("karanUser")||"null")}catch(e){}
+setTimeout(function(){
+ $("intro").style.display="none";
+ if(localStorage.getItem("karanSession")&&user){enterApp()}
+ else{$("authPage").classList.add("active");
+  if(user){$("authTitle").textContent="Welcome Back";$("authBtn").textContent="LOGIN";$("uname").style.display="none";$("termsCheck").style.display="none"}}
+},2000);
+function authAction(){
+ var n=$("uname").value.trim(),e=$("uemail").value.trim(),p=$("upass").value.trim();
+ if(!user){
+  if(!n||!e||!p){$("authMsg").textContent="Fill all fields";return}
+  if(!$("acceptTerms").checked){$("authMsg").textContent="Accept Terms first";return}
+  user={name:n,email:e,pass:p};localStorage.setItem("karanUser",JSON.stringify(user));
+ }else if(e!=user.email||p!=user.pass){$("authMsg").textContent="Wrong username or password";return}
+ localStorage.setItem("karanSession","1");enterApp();
+}
+function enterApp(){
+ $("authPage").classList.remove("active");$("bottomBar").style.display="flex";
+ $("welcomeText").textContent="Welcome, "+user.name;
+ $("profileName").textContent=user.name;$("profileEmail").textContent=user.email;
+ go("homePage",document.querySelector("[data-p=homePage]"));
+}
+function logout(){localStorage.removeItem("karanSession");location.reload()}
+function go(id,el){
+ var pages=document.querySelectorAll(".page");for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
+ $(id).classList.add("active");
+ var tabs=document.querySelectorAll(".bottom span");for(var i=0;i<tabs.length;i++)tabs[i].classList.remove("on");
+ if(el)el.classList.add("on");
+}
+var expBtns=document.querySelectorAll("#expBox button");
+for(var i=0;i<expBtns.length;i++){expBtns[i].onclick=function(){
+ for(var j=0;j<expBtns.length;j++)expBtns[j].className="";
+ this.className="on";expiry=this.getAttribute("data-m");setText();
+}}
+function setText(){$("setText").textContent="Expiry: "+expiry+" min • Sound: "+(sound?"ON":"OFF")}
+function toggleSound(){sound=!sound;$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";setText()}
+function speak(t){try{if(sound){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
+function ema(a,p){var k=2/(p+1),e=a[0];for(var i=0;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
+function rsi(a){var g=0,x=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];if(d>0)g+=d;else x-=d}return x?100-100/(1+g/x):100}
+function analyze(c){
+ var price=c[c.length-1],s=0;
+ s+=ema(c.slice(-40),9)>ema(c.slice(-60),21)?1:-1;
+ var r=rsi(c);s+=r>55?1:(r<45?-1:0);
+ s+=ema(c.slice(-40),12)>ema(c.slice(-60),26)?1:-1;
+ s+=price>c[c.length-6]?1:-1;
+ s+=price>ema(c,50)?1:-1;
+ return{price:price,s:s,sig:s>=4?"CALL":(s<=-4?"PUT":"WAIT")};
+}
+async function getData(sym){
+ if(sym=="BTC"||sym=="ETH"){
+  var r=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"USDT&interval=1m&limit=100");
+  var j=await r.json();return j.map(function(x){return parseFloat(x[4])});
+ }
+ var urls=[
+  "https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(sym)+"?interval=1m&range=1d",
+  "https://query2.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(sym)+"?interval=1m&range=1d"
+ ];
+ var proxies=[
+  function(u){return "https://api.allorigins.win/raw?url="+encodeURIComponent(u)},
+  function(u){return "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)},
+  function(u){return "https://corsproxy.io/?url="+encodeURIComponent(u)}
+ ];
+ for(var a=0;a<urls.length;a++){
+  for(var b=0;b<proxies.length;b++){
+   try{
+    var rr=await fetch(proxies[b](urls[a]));
+    if(!rr.ok)continue;
+    var jj=await rr.json();
+    var c=jj.chart.result[0].indicators.quote[0].close.filter(Boolean);
+    if(c.length>20)return c;
+   }catch(e){}
+  }
+ }
+ throw new Error("no data");
+}
+async function scan(){
+ if(running)return;running=true;
+ $("statusText").textContent="🤖 Scanning real market...";
+ var box=$("pairsBox");box.innerHTML="";var best=null;
+ for(var i=0;i<P.length;i++){
+  var name=P[i][0],sym=P[i][1];
+  var d=document.createElement("div");d.className="pair";
+  d.innerHTML="<span>● "+name+"</span><span>Scanning...</span>";box.appendChild(d);
+  try{
+   var a=analyze(await getData(sym));
+   d.innerHTML="<span>"+name+"<br><small>"+a.price.toFixed(5)+"</small></span><span class='"+a.sig.toLowerCase()+"'>"+a.sig+"<br><small>"+a.s+"/5</small></span>";
+   if(a.sig!="WAIT"&&(!best||Math.abs(a.s)>Math.abs(best.a.s)))best={name:name,a:a};
+  }catch(e){
+   d.innerHTML="<span>"+name+"</span><span class='wait'>DATA WAIT</span>";
+  }
+ }
+ if(best){
+  $("signalBox").innerHTML="🚨 STRONG SIGNAL 🚨<br>"+best.name+"<br><span class='"+best.a.sig.toLowerCase()+"'>"+(best.a.sig=="CALL"?"🟢 CALL / BUY":"🔴 PUT / SELL")+"</span><br>Expiry "+expiry+" min • Score "+best.a.s+"/5<br><small>Price "+best.a.price.toFixed(5)+"</small>";
+  speak(best.name+" "+best.a.sig);
+ }else{
+  $("signalBox").innerHTML="Scan complete<br><span class='wait'>WAIT</span><br>No strong signal";
+ }
+ $("statusText").textContent="✅ Last scan "+new Date().toLocaleTimeString();
+ running=false;
+}
+function startBot(){
+ $("startBtn").textContent="🤖 BOT RUNNING...";
+ speak("Karan Plus Bot started");scan();
+ clearInterval(timer);timer=setInterval(scan,30000);
+}
+function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT";$("statusText").textContent="Bot stopped"}
+function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+((w+l)?Math.round(w/(w+l)*100):0)+"%"}
+function res(x){if(x)w++;else l++;resText()}
+var html="";for(var i=0;i<P.length;i++)html+="<div class='pair'><span>"+P[i][0]+"</span><span class='wait'>WAIT</span></div>";
+$("pairsBox").innerHTML=html;
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script></body></html>
