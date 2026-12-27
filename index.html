@@ -54,7 +54,7 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 <p id="journalText" style="text-align:center;font-size:21px">Wins 0 • Losses 0 • Accuracy 0%</p></div></div>
 <div id="profilePage" class="page"><div class="card" style="text-align:center">
 <div class="botLogo"></div><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
-<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v2.6</p>
+<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v2.7</p>
 <button onclick="showTerms('profilePage')">📜 TERMS & CONDITIONS</button>
 <button class="stop" onclick="logout()">LOGOUT</button></div></div>
 <div id="settingsPage" class="page"><div class="card"><h2>⚙️ Settings</h2>
@@ -66,109 +66,4 @@ input{width:100%;padding:16px;margin:7px 0;border-radius:14px;border:1px solid #
 <div id="termsPage" class="page"><div class="card terms"><h2>📜 Terms & Conditions</h2>
 <p>1. Signals only, no profit guaranteed.</p><p>2. Trading is risky, you can lose money.</p>
 <p>3. Test on demo first.</p><p>4. You are responsible for your trades.</p>
-<p>5. Real market data, not OTC. Data can delay when market closed.</p>
-<p>6. Account saved on this device only.</p><p>7. Using this bot means you accept these terms.</p>
-<button class="start" onclick="backFromTerms()">← BACK</button></div></div>
-<div class="bottom" id="bottomBar">
-<span data-p="homePage" class="on" onclick="go('homePage',this)"><b>🏠</b>Home</span>
-<span onclick="go('signalsPage',this)"><b>📶</b>Signals</span>
-<span onclick="go('scannerPage',this)"><b>📡</b>Scanner</span>
-<span onclick="go('journalPage',this)"><b>📒</b>Journal</span>
-<span onclick="go('profilePage',this)"><b>👤</b>Profile</span>
-<span onclick="go('settingsPage',this)"><b>⚙️</b>Settings</span></div>
-<script>
-const $=id=>document.getElementById(id);
-const cv=$("bgCanvas"),ctx=cv.getContext("2d");let W,H,nodes=[],candles=[];
-function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}resize();addEventListener("resize",resize);
-for(let i=0;i<55;i++)nodes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8});
-for(let i=0;i<24;i++)candles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,h:25+Math.random()*55,s:.5+Math.random(),up:Math.random()>.45});
-function drawBg(){ctx.clearRect(0,0,W,H);ctx.strokeStyle="rgba(0,255,136,.12)";
-for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-candles.forEach(c=>{c.y-=c.s;if(c.y<-80){c.y=H+80;c.x=Math.random()*W;}
-ctx.strokeStyle=c.up?"rgba(0,255,136,.7)":"rgba(255,82,82,.65)";ctx.fillStyle=ctx.strokeStyle;
-ctx.beginPath();ctx.moveTo(c.x,c.y-12);ctx.lineTo(c.x,c.y+c.h+12);ctx.stroke();ctx.fillRect(c.x-6,c.y,12,c.h);});
-nodes.forEach((n,i)=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
-ctx.fillStyle="#00ffcc";ctx.beginPath();ctx.arc(n.x,n.y,2.4,0,7);ctx.fill();
-nodes.slice(i+1).forEach(m=>{let d=Math.hypot(n.x-m.x,n.y-m.y);
-if(d<115){ctx.strokeStyle="rgba(0,229,255,.35)";ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();}});});
-ctx.strokeStyle="rgba(0,255,136,.8)";ctx.lineWidth=2;ctx.beginPath();
-for(let x=0;x<=W;x+=18){let y=H*.8+Math.sin(x*.025+Date.now()*.002)*24;x==0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
-requestAnimationFrame(drawBg);}drawBg();
-const robotSVG=`<svg viewBox="0 0 200 200" width="100%" height="100%"><defs>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#baffd8"/><stop offset=".45" stop-color="#00e676"/><stop offset="1" stop-color="#00994d"/></linearGradient>
-<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123b4d"/><stop offset="1" stop-color="#020d14"/></linearGradient></defs>
-<line x1="100" y1="18" x2="100" y2="42" stroke="#00ff88" stroke-width="7" stroke-linecap="round"/>
-<circle cx="100" cy="14" r="11" fill="#00e5ff" stroke="#baffd8" stroke-width="4"/>
-<rect x="18" y="82" width="24" height="48" rx="12" fill="#00bfa5" stroke="#baffd8" stroke-width="3"/>
-<rect x="158" y="82" width="24" height="48" rx="12" fill="#00bfa5" stroke="#baffd8" stroke-width="3"/>
-<rect x="38" y="38" width="124" height="104" rx="38" fill="url(#g)" stroke="#d9ffe8" stroke-width="4"/>
-<rect x="52" y="58" width="96" height="62" rx="30" fill="url(#v)"/>
-<circle cx="80" cy="88" r="11" fill="#00e5ff"/><circle cx="120" cy="88" r="11" fill="#00e5ff"/>
-<circle cx="84" cy="84" r="4" fill="white"/><circle cx="124" cy="84" r="4" fill="white"/>
-<path d="M82 108 Q100 120 118 108" stroke="#00ff88" stroke-width="6" fill="none" stroke-linecap="round"/>
-<rect x="68" y="146" width="64" height="38" rx="18" fill="url(#g)" stroke="#d9ffe8" stroke-width="3"/>
-<text x="100" y="174" text-anchor="middle" font-size="28" font-weight="bold" fill="#00331c" font-family="Arial">K+</text></svg>`;
-document.querySelectorAll(".botLogo").forEach(x=>x.innerHTML=robotSVG);
-const P=[["EUR/USD","EURUSD=X"],["GBP/USD","GBPUSD=X"],["USD/JPY","JPY=X"],["AUD/USD","AUDUSD=X"],["EUR/JPY","EURJPY=X"],["GBP/JPY","GBPJPY=X"],["XAU/USD","GC=F"],["BTC/USD","BTC"],["ETH/USD","ETH"]];
-let expiry=1,timer=null,sound=true,audio,w=0,l=0,termsBack="authPage",running=false;
-let user=JSON.parse(localStorage.getItem("karanUser")||"null");
-setTimeout(()=>{$("introPage").style.display="none";
-if(localStorage.getItem("karanSession")&&user)enterApp();
-else{$("authPage").classList.add("active");
-if(user){$("authTitle").textContent="Welcome Back";$("authBtn").textContent="LOGIN";$("uname").style.display="none";$("termsCheck").style.display="none";}}
-},2500);
-function showTerms(f){termsBack=f;document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("termsPage").classList.add("active");}
-function backFromTerms(){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(termsBack).classList.add("active");}
-function authAction(){let n=$("uname").value.trim(),e=$("uemail").value.trim(),p=$("upass").value.trim();
-if(!user){if(!n||!e||!p){$("authMsg").textContent="Fill all fields";return;}
-if(!$("acceptTerms").checked){$("authMsg").textContent="Accept Terms first";return;}
-user={name:n,email:e,pass:p};localStorage.setItem("karanUser",JSON.stringify(user));}
-else if(e!=user.email||p!=user.pass){$("authMsg").textContent="Wrong username or password";return;}
-localStorage.setItem("karanSession","1");enterApp();}
-function enterApp(){$("authPage").classList.remove("active");$("bottomBar").style.display="flex";
-$("welcomeText").textContent="Welcome, "+user.name+" 👋";$("profileName").textContent=user.name;$("profileEmail").textContent=user.email;
-go("homePage",document.querySelector("[data-p=homePage]"));}
-function logout(){localStorage.removeItem("karanSession");location.reload();}
-function go(id,el){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");
-document.querySelectorAll(".bottom span").forEach(s=>s.classList.remove("on"));el.classList.add("on");beep(800);}
-document.querySelectorAll("#expBox button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll("#expBox button").forEach(x=>x.className="");b.className="on";expiry=b.dataset.m;beep(700);setText();});
-function setText(){$("setText").textContent="Expiry: "+expiry+" min • Sound: "+(sound?"ON":"OFF");}
-function toggleSound(){sound=!sound;$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";setText();beep(800);}
-function beep(f){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();
-let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=.07;
-o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.12);}catch(e){}}
-function speak(t){try{if(sound){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));}}catch(e){}}
-function ema(a,p){let k=2/(p+1),e=a[0];a.forEach(v=>e=v*k+e*(1-k));return e;}
-function rsi(a){let g=0,x=0;for(let i=a.length-14;i<a.length;i++){let d=a[i]-a[i-1];d>0?g+=d:x-=d;}return x?100-100/(1+g/x):100;}
-async function getData(sym){
-if(sym=="BTC"||sym=="ETH"){let r=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"USDT&interval=1m&limit=100");let j=await r.json();return j.map(x=>+x[4]);}
-let u="https://query1.finance.yahoo.com/v8/finance/chart/"+sym+"?interval=1m&range=1d";
-let r=await fetch("https://corsproxy.io/?url="+encodeURIComponent(u));let j=await r.json();
-return j.chart.result[0].indicators.quote[0].close.filter(Boolean);}
-function analyze(c){let price=c.at(-1),s=0;
-s+=ema(c.slice(-40),9)>ema(c.slice(-60),21)?1:-1;let r=rsi(c);s+=r>55?1:r<45?-1:0;
-s+=ema(c.slice(-40),12)>ema(c.slice(-60),26)?1:-1;s+=price>c.at(-6)?1:-1;s+=price>ema(c,50)?1:-1;
-return{price,s,sig:s>=4?"CALL":s<=-4?"PUT":"WAIT"};}
-async function scan(){if(running)return;running=true;$("statusText").textContent="🤖 Scanning market...";beep(900);
-let box=$("pairsBox");box.innerHTML="";let best=null;
-for(let p of P){let d=document.createElement("div");d.className="pair";
-d.innerHTML="<span>● "+p[0]+"</span><span>Scanning...</span>";box.appendChild(d);beep(550+Math.random()*250);
-try{let a=analyze(await getData(p[1]));
-d.innerHTML="<span>"+p[0]+"<br><small>"+a.price.toFixed(5)+"</small></span><span class='"+a.sig.toLowerCase()+"'>"+a.sig+"<br><small>"+a.s+"/5</small></span>";
-if(a.sig!="WAIT"&&(!best||Math.abs(a.s)>Math.abs(best.a.s)))best={p,a};}
-catch(e){d.innerHTML="<span>"+p[0]+"</span><span class='wait'>DATA WAIT</span>";}
-await new Promise(r=>setTimeout(r,250));}
-if(best){$("signalBox").innerHTML="🚨 STRONG SIGNAL 🚨<br>"+best.p[0]+"<br><span class='"+best.a.sig.toLowerCase()+"'>"+(best.a.sig=="CALL"?"🟢 CALL / BUY":"🔴 PUT / SELL")+"</span><br>Expiry "+expiry+" min • Score "+best.a.s+"/5";
-beep(1100);speak(best.p[0]+" "+best.a.sig);}
-else{$("signalBox").innerHTML="Scan complete<br><span class='wait'>WAIT</span><br>No strong signal";beep(350);}
-$("statusText").textContent="✅ Last scan "+new Date().toLocaleTimeString();running=false;}
-function startBot(){$("startBtn").textContent="🤖 BOT RUNNING...";$("statusText").textContent="Starting bot...";
-beep(850);speak("Karan Plus Bot started");scan();clearInterval(timer);timer=setInterval(scan,30000);}
-function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT";$("statusText").textContent="Bot stopped";beep(300);}
-function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+(w+l?Math.round(w/(w+l)*100):0)+"%";}
-function res(x){x?w++:l++;resText();beep(x?1000:400);}
-$("pairsBox").innerHTML=P.map(p=>"<div class='pair'><span>"+p[0]+"</span><span class='wait'>WAIT</span></div>").join("");
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
-</script></body></html>
+<p>5
