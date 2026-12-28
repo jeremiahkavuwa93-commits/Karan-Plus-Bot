@@ -1,194 +1,47 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karan Plus Bot</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#071326">
-<link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
-body{background:radial-gradient(circle at 50% 20%,#0a6b45,#02150f 75%);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;padding:8px 8px 76px;min-height:100vh}
-.wrap{max-width:480px;margin:0 auto;width:100%}
-.card{background:rgba(4,40,28,.65);border:1px solid #00ff88;border-radius:16px;padding:16px 14px;margin:8px 0;width:100%}
-.page{display:none;width:100%}.page.active{display:block}
-h1{color:#00ff88;font-size:22px;margin:8px 0;letter-spacing:.5px}
-h2{font-size:17px;margin:4px 0 10px}
-p{margin:6px 0;font-size:14px}
-small{font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
-button{border:0;border-radius:12px;padding:13px 8px;font-weight:bold;width:100%;margin:5px 0;font-size:14px;white-space:nowrap;overflow:hidden}
-input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #00ff88;background:#000;color:#fff;font-size:14px}
-.start{background:#00e676;color:#002211;font-size:16px}.stop{background:#ff1744;color:#fff}
-.row{display:flex;gap:6px;width:100%}.row button{flex:1;min-width:0;background:#073d2b;color:#d8ffe8;font-size:13px}.row .on{background:#00e676;color:#002211}
-.pair{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid rgba(0,255,136,.35);width:100%}
-.pair span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.buy{color:#00ff88;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sell{color:#ff6b6b;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.wait{color:#ffd740;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#031f16;display:none;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:99;width:100%}
-.bottom span{flex:1;min-width:0;padding:6px 0;border-radius:10px;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden}
-.bottom span b{font-size:19px;display:block;line-height:1.15}
-.bottom span.on{background:#00e676;color:#002211}
-.logo{width:92px;height:92px;border-radius:22px;display:block;margin:0 auto}
-#intro{position:fixed;inset:0;background:#02150f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;text-align:center;padding:20px}
-.center{text-align:center}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#07090f;color:#fff;padding-bottom:78px}
+#intro{position:fixed;inset:0;background:#07090f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;text-align:center}
+.logo{font-size:58px}.gold{color:#ffc107}.muted{color:#9aa3b2}
+.wrap{padding:18px;max-width:520px;margin:auto}
+.card{background:linear-gradient(145deg,#171d2b,#101522);border:1px solid #2a3042;border-radius:20px;padding:18px;margin:14px 0}
+input{width:100%;padding:15px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#0d111c;color:#fff}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#ffc107;color:#000;font-weight:900;font-size:17px}
+.stop{background:#ff5252;color:#fff}.buy{color:#00e676}.sell{color:#ff5252}.wait{color:#ffd740}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d111c;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #2a3042}
+.hidden{display:none}.row{display:flex;justify-content:space-between;align-items:center}
 </style></head><body>
+
+<div id="intro"><div class="logo">🔥</div><h1>KARAN <span class="gold">PLUS</span> BOT</h1>
+<p class="muted">MT5 Real Market<br>Trade Smart. Risk Less.</p><p class="gold">Scanning markets...</p></div>
+
 <div class="wrap">
+<section id="loginPage" class="hidden">
+<h1>Welcome back</h1><p class="muted">Login to Karan Plus Bot</p>
+<div class="card"><input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<input id="bal" type="number" value="1000" placeholder="Demo balance $">
+<input id="risk" type="number" value="1" placeholder="Risk % per trade">
+<button onclick="login()">LOGIN</button></div></section>
 
-<div id="intro"><img class="logo" src="icon-512.png"><h1>KARAN PLUS BOT</h1><p>Real Forex • Smart Signals</p><p>Loading...</p></div>
+<section id="homePage" class="hidden">
+<div class="row"><h2>KARAN <span class="gold">PLUS</span></h2><span class="gold">● LIVE</span></div>
+<p class="muted" id="hello"></p>
+<div class="card"><p class="muted">Demo Balance</p><h1 id="balShow"></h1>
+<p id="riskShow" class="muted"></p>
+<button id="botBtn" onclick="toggleBot()">▶ START BOT</button>
+<p id="status" class="muted">Status: Stopped</p></div>
+<h3>MT5 Scanner</h3><div id="out"><div class="card">Press START BOT to analyse real market.</div></div>
+</section>
 
-<div id="authPage" class="page"><div class="card center">
-<img class="logo" src="icon-192.png"><h1 id="authTitle">Create Account</h1>
-<input id="uname" placeholder="Your name">
-<input id="uemail" placeholder="Email / Username">
-<input id="upass" type="password" placeholder="Password">
-<label id="termsCheck"><input type="checkbox" id="acceptTerms" style="width:auto"> I accept Terms</label>
-<button class="start" onclick="authAction()" id="authBtn">CREATE ACCOUNT</button><p id="authMsg"></p></div></div>
+<section id="journalPage" class="hidden"><h2>Journal</h2>
+<div class="card" id="journal">No trades logged yet.<br><br>
+<button onclick="logTrade('WIN')">WIN</button><br><br>
+<button onclick="logTrade('LOSS')">LOSS</button></div></section>
 
-<div id="homePage" class="page">
-<div class="card center"><img class="logo" src="icon-192.png">
-<h1>KARAN PLUS BOT</h1><div>● Online • Real Forex • No OTC</div><p id="welcomeText"></p></div>
-<div class="card"><div class="row" id="expBox">
-<button data-m="1" class="on">1 MIN</button><button data-m="3">3 MIN</button><button data-m="5">5 MIN</button></div>
-<button class="start" id="startBtn" onclick="startBot()">▶ START BOT</button>
-<button class="stop" onclick="stopBot()">■ STOP BOT</button>
-<p id="statusText" class="center" style="font-weight:bold">Tap START BOT</p>
-<div class="row"><button id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
-<button onclick="scan()">SCAN NOW</button></div></div></div>
-
-<div id="signalsPage" class="page"><div class="card"><h2 class="center">📶 All Signals</h2><div id="signalBox"></div></div></div>
-<div id="scannerPage" class="page"><div class="card"><h2>📡 Market Scanner</h2><div id="pairsBox"></div></div></div>
-
-<div id="journalPage" class="page"><div class="card"><h2>📒 Journal</h2>
-<div class="row"><button onclick="res(1)">✅ WIN</button><button onclick="res(0)">❌ LOSS</button></div>
-<p id="journalText" class="center num">Wins 0 • Losses 0 • Accuracy 0%</p></div></div>
-
-<div id="profilePage" class="page"><div class="card center">
-<img class="logo" src="icon-192.png"><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
-<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v3.3</p>
-<button class="stop" onclick="logout()">LOGOUT</button></div></div>
-
-<div id="settingsPage" class="page"><div class="card"><h2>⚙️ Settings</h2>
-<p id="setText">Expiry: 1 min • Sound: ON</p>
-<button onclick="toggleSound()">TOGGLE SOUND</button>
-<button onclick="w=l=0;resText()">RESET JOURNAL</button>
-<p>BUY at +4/+5, SELL at -4/-5. Signals only, no profit guaranteed. Test on demo first.</p>
-<button class="stop" onclick="logout()">LOGOUT</button></div></div>
-
-</div>
-<div class="bottom" id="bottomBar">
-<span data-p="homePage" class="on" onclick="go('homePage',this)"><b>🏠</b>Home</span>
-<span onclick="go('signalsPage',this)"><b>📶</b>Signals</span>
-<span onclick="go('scannerPage',this)"><b>📡</b>Scanner</span>
-<span onclick="go('journalPage',this)"><b>📒</b>Journal</span>
-<span onclick="go('profilePage',this)"><b>👤</b>Profile</span>
-<span onclick="go('settingsPage',this)"><b>⚙️</b>Settings</span></div>
-
-<script>
-var $=function(id){return document.getElementById(id)};
-var P=[["EUR/USD","EURUSD"],["GBP/USD","GBPUSD"],["USD/JPY","USDJPY"],["AUD/USD","AUDUSD"],["EUR/JPY","EURJPY"],["GBP/JPY","GBPJPY"],["XAU/USD","XAUUSD"],["BTC/USD","BTC"],["ETH/USD","ETH"]];
-var expiry=1,timer=null,sound=true,w=0,l=0,running=false;
-var user=null;try{user=JSON.parse(localStorage.getItem("karanUser")||"null")}catch(e){}
-setTimeout(function(){
- $("intro").style.display="none";
- if(localStorage.getItem("karanSession")&&user){enterApp()}
- else{$("authPage").classList.add("active");
-  if(user){$("authTitle").textContent="Welcome Back";$("authBtn").textContent="LOGIN";$("uname").style.display="none";$("termsCheck").style.display="none"}}
-},2000);
-function authAction(){
- var n=$("uname").value.trim(),e=$("uemail").value.trim(),p=$("upass").value.trim();
- if(!user){
-  if(!n||!e||!p){$("authMsg").textContent="Fill all fields";return}
-  if(!$("acceptTerms").checked){$("authMsg").textContent="Accept Terms first";return}
-  user={name:n,email:e,pass:p};localStorage.setItem("karanUser",JSON.stringify(user));
- }else if(e!=user.email||p!=user.pass){$("authMsg").textContent="Wrong username or password";return}
- localStorage.setItem("karanSession","1");enterApp();
-}
-function enterApp(){
- $("authPage").classList.remove("active");$("bottomBar").style.display="flex";
- $("welcomeText").textContent="Welcome, "+user.name;
- $("profileName").textContent=user.name;$("profileEmail").textContent=user.email;
- go("homePage",document.querySelector("[data-p=homePage]"));
-}
-function logout(){localStorage.removeItem("karanSession");location.reload()}
-function go(id,el){
- var pages=document.querySelectorAll(".page");for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
- $(id).classList.add("active");window.scrollTo(0,0);
- var tabs=document.querySelectorAll(".bottom span");for(var i=0;i<tabs.length;i++)tabs[i].classList.remove("on");
- if(el)el.classList.add("on");
-}
-var expBtns=document.querySelectorAll("#expBox button");
-for(var i=0;i<expBtns.length;i++){expBtns[i].onclick=function(){
- for(var j=0;j<expBtns.length;j++)expBtns[j].className="";
- this.className="on";expiry=this.getAttribute("data-m");setText();
-}}
-function setText(){$("setText").textContent="Expiry: "+expiry+" min • Sound: "+(sound?"ON":"OFF")}
-function toggleSound(){sound=!sound;$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";setText()}
-function speak(t){try{if(sound){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
-function ema(a,p){var k=2/(p+1),e=a[0];for(var i=0;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
-function rsi(a){var g=0,x=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];if(d>0)g+=d;else x-=d}return x?100-100/(1+g/x):100}
-function analyze(c){
- var price=c[c.length-1],s=0;
- s+=ema(c.slice(-40),9)>ema(c.slice(-60),21)?1:-1;
- var r=rsi(c);s+=r>55?1:(r<45?-1:0);
- s+=ema(c.slice(-40),12)>ema(c.slice(-60),26)?1:-1;
- s+=price>c[c.length-6]?1:-1;
- s+=price>ema(c,50)?1:-1;
- return{price:price,s:s,sig:s>=4?"BUY":(s<=-4?"SELL":"WAIT")};
-}
-async function getData(sym){
- if(sym=="BTC"||sym=="ETH"){
-  var r=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"USDT&interval=1m&limit=100");
-  var j=await r.json();return j.map(function(x){return parseFloat(x[4])});
- }
- var rr=await fetch("https://api.kraken.com/0/public/OHLC?pair="+sym+"&interval=1");
- var jj=await rr.json();
- if(jj.error&&jj.error.length)throw new Error(jj.error[0]);
- var key=Object.keys(jj.result)[0];
- var c=jj.result[key].map(function(x){return parseFloat(x[4])});
- if(c.length<20)throw new Error("no data");
- return c.slice(-100);
-}
-function icon(sig){return sig=="BUY"?"🟢 BUY":(sig=="SELL"?"🔴 SELL":"🟡 WAIT")}
-function rowHtml(name,a){
- return "<div class='pair'><span><b>"+name+"</b><br><small class='num'>"+(a.price?a.price.toFixed(5):"no data")+" • "+expiry+" min</small></span><span class='"+a.sig.toLowerCase()+"'>"+icon(a.sig)+"<br><small class='num'>Score "+a.s+"/5</small></span></div>";
-}
-async function scan(){
- if(running)return;running=true;
- $("statusText").textContent="Scanning real market...";
- var box=$("pairsBox");box.innerHTML="";var results=[];
- for(var i=0;i<P.length;i++){
-  var name=P[i][0],sym=P[i][1];
-  var d=document.createElement("div");d.className="pair";
-  d.innerHTML="<span><b>"+name+"</b></span><span class='wait'>...</span>";box.appendChild(d);
-  try{
-   var a=analyze(await getData(sym));
-   d.outerHTML=rowHtml(name,a);
-   results.push({name:name,a:a});
-  }catch(e){
-   d.innerHTML="<span><b>"+name+"</b></span><span class='wait'>DATA WAIT</span>";
-   results.push({name:name,a:{price:0,s:0,sig:"WAIT"}});
-  }
- }
- results.sort(function(x,y){return Math.abs(y.a.s)-Math.abs(x.a.s)});
- var html="";
- for(var i=0;i<results.length;i++)html+=rowHtml(results[i].name,results[i].a);
- $("signalBox").innerHTML=html;
- var top=results[0];
- if(top&&top.a.sig!="WAIT")speak(top.name+" "+top.a.sig);
- $("statusText").textContent="Last scan "+new Date().toLocaleTimeString();
- running=false;
-}
-function startBot(){
- $("startBtn").textContent="BOT RUNNING...";
- speak("Karan Plus Bot started");scan();
- clearInterval(timer);timer=setInterval(scan,30000);
-}
-function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT";$("statusText").textContent="Bot stopped"}
-function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+((w+l)?Math.round(w/(w+l)*100):0)+"%"}
-function res(x){if(x)w++;else l++;resText()}
-var html="";for(var i=0;i<P.length;i++)html+=rowHtml(P[i][0],{price:0,s:0,sig:"WAIT"});
-$("pairsBox").innerHTML=html;$("signalBox").innerHTML=html;
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
-</script></body></html>
+<section id="settingsPage" class="hidden"><h2>Settings</h2>
+<div class="card"><p>Account details saved on this phone.</p>
+<button onclick="logout()">
