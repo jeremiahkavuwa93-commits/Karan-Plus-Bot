@@ -1,84 +1,96 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b0b0f"><title>KaranSnap</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b0b0f;color:#fff;padding:18px 18px 90px}
-h1{margin:4px 0}.gold{color:#f5c542}.sub{color:#9a9aa5}
-.card{background:#17171f;border:1px solid #262633;border-radius:18px;padding:18px;margin:14px 0}
-button{width:100%;padding:16px;border:0;border-radius:14px;background:#f5c542;color:#000;font-weight:bold;font-size:16px}
-.chip{display:inline-block;padding:10px 14px;margin:4px;border-radius:20px;background:#23232e;color:#fff;cursor:pointer}
+<title>KaranSnap</title><style>
+body{margin:0;font-family:Arial;background:#0b0b0f;color:#fff;padding:18px 18px 90px}
+.gold{color:#f5c542}.sub{color:#999}.card{background:#17171f;border-radius:18px;padding:18px;margin:14px 0}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#f5c542;font-weight:bold;font-size:16px}
+.chip{display:inline-block;padding:10px 14px;margin:4px;border-radius:20px;background:#23232e;cursor:pointer}
 .chip.on{background:#f5c542;color:#000;font-weight:bold}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #262633}
 .buy{color:#00e676;font-size:24px;font-weight:bold}.sell{color:#ff5252;font-size:24px;font-weight:bold}
-.wait{color:#f5c542;font-size:24px;font-weight:bold}
-.bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#ff5252 33%,#00e676 33%)}
-img{width:100%;border-radius:14px;display:none;margin-top:10px}
+.wait{color:#f5c542;font-size:24px;font-weight:bold}img{width:100%;border-radius:14px;display:none;margin-top:10px}
 .logo{width:74px;height:74px;border-radius:18px;background:#f5c542;color:#000;display:flex;align-items:center;justify-content:center;font-size:38px;margin:auto;font-weight:bold}
 .center{text-align:center}.page{display:none}.page.on{display:block}
-nav{position:fixed;left:0;right:0;bottom:0;background:#121218;border-top:1px solid #262633;display:flex}
-nav div{flex:1;text-align:center;padding:12px 0;color:#9a9aa5;font-size:13px;cursor:pointer}
-nav div.on{color:#f5c542;font-weight:bold}.mkt{cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:#121218;display:flex;z-index:99}
+nav div{flex:1;text-align:center;padding:14px 0;color:#999;cursor:pointer}
+nav div.on{color:#f5c542;font-weight:bold}
 </style></head><body>
+<div id="p-home" class="page on"><div class="center"><div class="logo">K</div>
+<h1>Karan<span class="gold">Snap</span></h1><p class="sub">Screenshot + live analysis</p></div>
+<div class="card">1. Upload MT5 screenshot<br>2. Pick market + timeframe<br>3. Tap Analyze</div>
+<button onclick="go('analyze')">Start Analyzing</button>
+<div class="card"><b>Last signal</b><div id="last">None yet</div></div></div>
 
-<div id="home" class="page on">
- <div class="center"><div class="logo">K</div><h1>Karan<span class="gold">Snap</span></h1>
- <p class="sub">Screenshot or live analysis: gold, forex, crypto</p></div>
- <div class="card"><h3>How it works</h3>
- <p>1. Screenshot your MT5 chart<br>2. Upload it in Analyze<br>3. Pick market + timeframe<br>4. Tap Analyze, get BUY / SELL / WAIT</p></div>
- <button onclick="go('analyze')">Start Analyzing</button>
- <div class="card"><h3>Last signal</h3><div id="last">No analysis yet</div></div>
-</div>
+<div id="p-analyze" class="page"><h1>Analyze</h1>
+<div class="card"><b>Market</b><div id="assets"></div><p><b>Timeframe</b></p><div id="tfs"></div>
+<p><b>Upload chart screenshot</b></p><input type="file" accept="image/*" onchange="preview(event)">
+<img id="pic"><div id="shotread"></div></div>
+<button onclick="analyze()">Analyze Chart</button><div id="out"></div></div>
 
-<div id="analyze" class="page">
- <h1>Analyze</h1>
- <div class="card"><b>Market</b><div id="assets"></div>
- <p><b>Timeframe</b></p><div id="tfs"></div>
- <p><b>Upload chart screenshot</b></p>
- <input type="file" accept="image/*" onchange="preview(event)"><img id="pic">
- <div id="shotread"></div></div>
- <button onclick="analyze()">Analyze Chart</button><div id="out"></div>
-</div>
+<div id="p-markets" class="page"><h1>Markets</h1><div class="card" id="mktlist">Tap Refresh</div>
+<button onclick="loadMarkets()">Refresh Prices</button></div>
 
-<div id="markets" class="page"><h1>Markets</h1><p class="sub">Tap a market to analyze it</p>
- <div class="card" id="mktlist">Loading prices...</div>
- <button onclick="loadMarkets()">Refresh Prices</button></div>
+<div id="p-history" class="page"><h1>History</h1><div class="card" id="hist">None yet</div>
+<button onclick="localStorage.removeItem('ks');renderHist()">Clear</button></div>
 
-<div id="history" class="page"><h1>History</h1>
- <div class="card" id="hist">No analyses yet</div>
- <button onclick="localStorage.removeItem('ks');renderHist()">Clear History</button></div>
-
-<nav>
- <div class="on" onclick="go('home',this)">🏠<br>Home</div>
- <div onclick="go('analyze',this)">📊<br>Analyze</div>
- <div onclick="go('markets',this)">💱<br>Markets</div>
- <div onclick="go('history',this)">🕘<br>History</div>
-</nav>
+<nav><div class="on" onclick="go('home',this)">Home</div>
+<div onclick="go('analyze',this)">Analyze</div>
+<div onclick="go('markets',this)">Markets</div>
+<div onclick="go('history',this)">History</div></nav>
 <canvas id="cv" style="display:none"></canvas>
-
 <script>
-const MARKETS={
- XAUUSD:{okx:"XAU-USDT-SWAP",dec:2},EURUSD:{yahoo:"EURUSD=X",dec:5},
- GBPUSD:{yahoo:"GBPUSD=X",dec:5},USDJPY:{yahoo:"USDJPY=X",dec:3},
- AUDUSD:{yahoo:"AUDUSD=X",dec:5},XAGUSD:{okx:"XAG-USDT-SWAP",dec:3},
- BTCUSD:{okx:"BTC-USDT-SWAP",dec:1},ETHUSD:{okx:"ETH-USDT-SWAP",dec:2}
-};
-let asset="XAUUSD",tf="15m",shot=null;
-function go(id,el){document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
- document.getElementById(id).classList.add("on");
- document.querySelectorAll("nav div").forEach(n=>n.classList.remove("on"));
- if(el)el.classList.add("on");if(id=="markets")loadMarkets();if(id=="history")renderHist();}
-function chips(el,items,get,set){items.forEach(t=>{let s=document.createElement("span");
- s.className="chip"+(t==get()?" on":"");s.innerText=t;s.dataset.v=t;
- s.onclick=()=>{set(t);el.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));s.classList.add("on")};
- el.appendChild(s)})}
-chips(document.getElementById("assets"),Object.keys(MARKETS),()=>asset,v=>asset=v);
-chips(document.getElementById("tfs"),["5m","15m","30m","1H","4H"],()=>tf,v=>tf=v);
-function pick(a){asset=a;document.querySelectorAll("#assets .chip").forEach(c=>c.classList.toggle("on",c.dataset.v==a));go("analyze",document.querySelectorAll("nav div")[1])}
-
-function preview(e){
- let i=document.getElementById("pic");
- i.onload=()=>{shot=scanShot(i);
-  document.getElementById("shotread").innerHTML=shot?
-   `<div class="row"><span>Screenshot candles</span><b style="color:#00e676">${shot.green}% bull</b></div>
-    <div class="row"><span></span><b style="color:#ff
+var M={XAUUSD:{okx:"XAU-USDT-SWAP",dec:2},EURUSD:{y:"EURUSD=X",dec:5},GBPUSD:{y:"GBPUSD=X",dec:5},
+USDJPY:{y:"USDJPY=X",dec:3},AUDUSD:{y:"AUDUSD=X",dec:5},XAGUSD:{okx:"XAG-USDT-SWAP",dec:3},
+BTCUSD:{okx:"BTC-USDT-SWAP",dec:1},ETHUSD:{okx:"ETH-USDT-SWAP",dec:2}};
+var asset="XAUUSD",tf="15m",shot=null;
+function go(id,el){var p=document.querySelectorAll(".page");for(var i=0;i<p.length;i++)p[i].classList.remove("on");
+document.getElementById("p-"+id).classList.add("on");
+var n=document.querySelectorAll("nav div");for(var i=0;i<n.length;i++)n[i].classList.remove("on");
+if(el)el.classList.add("on");else n[1].classList.add("on");
+if(id=="history")renderHist();}
+function chips(el,items,cur,set){items.forEach(function(t){var s=document.createElement("span");
+s.className="chip"+(t==cur?" on":"");s.innerText=t;s.onclick=function(){set(t);
+var c=el.querySelectorAll(".chip");for(var i=0;i<c.length;i++)c[i].classList.remove("on");s.classList.add("on")};
+el.appendChild(s)})}
+chips(document.getElementById("assets"),Object.keys(M),"XAUUSD",function(v){asset=v});
+chips(document.getElementById("tfs"),["5m","15m","30m","1H","4H"],"15m",function(v){tf=v});
+function preview(e){var i=document.getElementById("pic");
+i.onload=function(){shot=scan(i);document.getElementById("shotread").innerHTML=shot?
+"<div class='row'><span>Screenshot</span><b>"+shot.green+"% bull, "+shot.trend+"</b></div>":
+"<p class='sub'>No green/red candles detected</p>"};
+i.src=URL.createObjectURL(e.target.files[0]);i.style.display="block"}
+function scan(img){var cv=document.getElementById("cv"),w=400,h=Math.round(400*img.naturalHeight/img.naturalWidth);
+cv.width=w;cv.height=h;var x=cv.getContext("2d");x.drawImage(img,0,0,w,h);
+var d=x.getImageData(0,0,w,h).data,g=0,r=0,ly=0,ln=0,ry=0,rn=0;
+for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){var i=(yy*w+xx)*4,R=d[i],G=d[i+1],B=d[i+2];
+var isG=G>R+25&&G>B+15,isR=R>G+25&&R>B+15;if(isG)g++;if(isR)r++;
+if(isG||isR){if(xx<w/3){ly+=yy;ln++}if(xx>2*w/3){ry+=yy;rn++}}}
+if(g+r<200)return null;var slope=((ly/ln)-(ry/rn))/h;
+return{green:Math.round(g/(g+r)*100),red:Math.round(r/(g+r)*100),slope:slope,
+trend:slope>0.05?"rising":slope<-0.05?"falling":"sideways"}}
+function ema(a,p){var k=2/(p+1),v=a[0];for(var i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a){var g=0,l=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];
+g+=Math.max(d,0);l+=Math.max(-d,0)}return l?100-100/(1+g/l):100}
+function candles(bar){var m=M[asset];
+if(m.okx)return fetch("https://www.okx.com/api/v5/market/candles?instId="+m.okx+"&bar="+bar+"&limit=100")
+.then(function(r){return r.json()}).then(function(j){return j.data.reverse().map(function(x){
+return{h:+x[2],l:+x[3],c:+x[4]}})});
+var iv={"5m":"5m","15m":"15m","30m":"30m","1H":"60m","4H":"60m"}[bar];
+var range=(iv=="5m"||iv=="15m")?"5d":"1mo";
+var url="https://query1.finance.yahoo.com/v8/finance/chart/"+m.y+"?interval="+iv+"&range="+range;
+return fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url))
+.then(function(r){return r.json()}).then(function(j){
+var q=j.chart.result[0].indicators.quote[0],out=[];
+for(var i=0;i<q.close.length;i++)if(q.close[i])out.push({h:q.high[i],l:q.low[i],c:q.close[i]});
+return out.slice(-100)})}
+function loadMarkets(){var el=document.getElementById("mktlist");el.innerHTML="Loading...";
+var names=Object.keys(M),html="",idx=0;
+function next(){if(idx>=names.length){el.innerHTML=html;return}
+var a=names[idx++],old=asset;asset=a;
+candles("15m").then(function(c){html+="<div class='row'><b>"+a+"</b><span class='gold'>"+
+c[c.length-1].c.toFixed(M[a].dec)+"</span></div>"}).catch(function(){
+html+="<div class='row'><b>"+a+"</b><span>-</span></div>"}).then(function(){asset=old;next()})}
+next()}
+function renderHist(){var h=JSON.parse(localStorage.getItem("ks")||"[]");
+document.getElementById("hist").innerHTML=h.length?h.join("<br><br>"):"None yet";
+document.getElementById
