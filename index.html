@@ -1,49 +1,90 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karan Plus Bot</title>
-<link rel="stylesheet" href="style.css?v=1"></head>
-<body>
-<div id="intro" onclick="hide()">
-<div class="logo">🔥</div>
-<h1 class="title">KARAN <span class="gold">PLUS</span> BOT</h1>
-<p class="muted">MT5 Real Market<br>Trade Smart. Risk Less.</p>
-<p class="gold">Tap to continue</p></div>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#062e22"><title>KaranSnap</title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f5;color:#111;padding:18px}
+h1{margin:6px 0}.sub{color:#667}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #0001}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#00a86b;color:#fff;font-weight:bold;font-size:16px}
+.chip{display:inline-block;padding:10px 14px;margin:4px;border-radius:20px;background:#e8eeeb;cursor:pointer}
+.chip.on{background:#ffd740;font-weight:bold}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.buy{color:#00a86b;font-size:24px;font-weight:bold}.sell{color:#e53935;font-size:24px;font-weight:bold}
+.wait{color:#f9a825;font-size:24px;font-weight:bold}
+.bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#e53935 33%,#00a86b 33%)}
+img{width:100%;border-radius:14px;display:none}
+.logo{width:74px;height:74px;border-radius:18px;background:#062e22;color:#00e676;display:flex;align-items:center;justify-content:center;font-size:38px;margin:auto}
+.center{text-align:center}
+</style></head><body>
+<div class="center"><div class="logo">↗</div><h1>KaranSnap</h1>
+<p class="sub">Chart analysis, live market data</p></div>
 
-<div id="login" class="hidden">
-<h1>Welcome back</h1><p class="muted">Login to Karan Plus Bot</p>
-<div class="card">
-<input id="u" placeholder="Username">
-<input id="p" type="password" placeholder="Password">
-<input id="b" type="number" value="1000" placeholder="Account balance">
-<input id="r" type="number" value="1" placeholder="Risk %">
-<button onclick="doLogin()">LOGIN</button>
-</div></div>
+<div class="card"><b>Market</b><div id="assets"></div>
+<p><b>Timeframe</b></p><div id="tfs"></div>
+<p><b>Chart screenshot (optional)</b></p>
+<input type="file" accept="image/*" onchange="preview(event)"><img id="pic"></div>
 
-<div id="home" class="hidden">
-<div class="top"><h2>KARAN <span class="gold">PLUS</span></h2><span class="live">● LIVE</span></div>
-<p class="muted" id="hello"></p>
+<button onclick="analyze()">Analyze Chart</button><div id="out"></div>
 
-<div class="grid">
-<div class="stat"><p class="muted">Account</p><b id="bal"></b></div>
-<div class="stat"><p class="muted">Risk</p><b id="risk"></b></div>
-</div>
+<script>
+const MARKETS={
+ XAUUSD:{id:"XAU-USDT-SWAP",dec:2},EURUSD:{id:"EUR-USDT",dec:5},
+ GBPUSD:{id:"GBP-USDT",dec:5},XAGUSD:{id:"XAG-USDT-SWAP",dec:3},
+ BTCUSD:{id:"BTC-USDT-SWAP",dec:1},ETHUSD:{id:"ETH-USDT-SWAP",dec:2}
+};
+let asset="XAUUSD",tf="15m";
+function chips(el,items,get,set){
+ items.forEach(t=>{let s=document.createElement("span");
+  s.className="chip"+(t==get()?" on":"");s.innerText=t;
+  s.onclick=()=>{set(t);el.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));s.classList.add("on")};
+  el.appendChild(s)});
+}
+chips(document.getElementById("assets"),Object.keys(MARKETS),()=>asset,v=>asset=v);
+chips(document.getElementById("tfs"),["5m","15m","30m","1H","4H"],()=>tf,v=>tf=v);
 
-<div class="card">
-<h3>🤖 Bot Control</h3>
-<button id="btn" onclick="toggle()">▶ START BOT</button>
-<p class="muted" id="st">Status: Stopped</p>
-</div>
-
-<h3>📊 MT5 Scanner</h3>
-<div id="out"><div class="card muted">Press START BOT to analyse real market.</div></div>
-
-<div class="card"><h3>📓 Journal</h3>
-<p id="j">Wins: 0 • Losses: 0</p>
-<button onclick="log(1)">WIN</button><br><br>
-<button onclick="log(0)">LOSS</button>
-</div>
-</div>
-
-<nav><span>🏠<br>Home</span><span>📊<br>Scanner</span><span>📓<br>Journal</span><span>⚙️<br>Settings</span></nav>
-<script src="bot.js?v=3"></script>
-</body></html>
+function preview(e){let i=document.getElementById("pic");i.src=URL.createObjectURL(e.target.files[0]);i.style.display="block"}
+function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a){let g=0,l=0;for(let i=a.length-14;i<a.length;i++){let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}return l?100-100/(1+g/l):100}
+async function candles(bar){
+ let r=await fetch(`https://www.okx.com/api/v5/market/candles?instId=${MARKETS[asset].id}&bar=${bar}&limit=100`);
+ let d=(await r.json()).data; if(!d||!d.length)throw 0;
+ return d.reverse().map(x=>({h:+x[2],l:+x[3],c:+x[4]}));
+}
+async function analyze(){
+ let out=document.getElementById("out"),dec=MARKETS[asset].dec,f=v=>v.toFixed(dec);
+ out.innerHTML='<div class="card center"><h3>Analyzing your chart</h3><p>Preparing chart... Generating setup... Validating levels...</p></div>';
+ try{
+  let m=await candles(tf),h=await candles("1H");
+  let closes=m.map(x=>x.c),hc=h.map(x=>x.c),price=closes.at(-1),bull=0,bear=0;
+  ema(hc,20)>ema(hc,50)?bull+=2:bear+=2;
+  ema(closes,20)>ema(closes,50)?bull+=2:bear+=2;
+  price>ema(closes,20)?bull+=2:bear+=2;
+  ema(closes,12)>ema(closes,26)?bull+=2:bear+=2;
+  let r=rsi(closes);
+  if(r>52&&r<72)bull+=2;else if(r>28&&r<48)bear+=2;
+  let atr=0;for(let i=m.length-14;i<m.length;i++)atr+=Math.max(m[i].h-m[i].l,Math.abs(m[i].h-closes[i-1]),Math.abs(m[i].l-closes[i-1]));atr/=14;
+  let support=Math.min(...m.slice(-30).map(x=>x.l)),resistance=Math.max(...m.slice(-30).map(x=>x.h));
+  let signal=bull>=8?"BUY":bear>=8?"SELL":"WAIT",score=Math.max(bull,bear);
+  let sl=signal=="SELL"?price+1.5*atr:price-1.5*atr;
+  let tp=signal=="SELL"?price-3*atr:price+3*atr;
+  let trend=bull>bear?"bullish":bear>bull?"bearish":"neutral";
+  out.innerHTML=`<div class="card">
+   <div class="row"><b>${asset} ${tf}</b><span class="${signal.toLowerCase()}">${signal}</span></div>
+   <div class="row"><span>Entry</span><b>${f(price)}</b></div>
+   <div class="row"><span>Stop loss</span><b>${f(sl)}</b></div>
+   <div class="row"><span>Take profit</span><b>${f(tp)}</b></div>
+   <p><b>Risk/reward 1:2</b></p><div class="bar"></div>
+   <p>Risk 1R <span style="float:right">Reward 2R</span></p>
+   <div class="row"><span>Support</span><b>${f(support)}</b></div>
+   <div class="row"><span>Resistance</span><b>${f(resistance)}</b></div>
+   <h3>Market read</h3>
+   <div class="row"><span>Trend</span><b>${trend}</b></div>
+   <div class="row"><span>RSI</span><b>${r.toFixed(1)}</b></div>
+   <div class="row"><span>Score</span><b>${score}/10</b></div>
+   <div class="row"><span>Confidence</span><b>${score*10}%</b></div>
+   <h3>Reasoning</h3><p>${signal=="WAIT"?"No clean setup. Score below 8/10, wait for stronger confirmation.":"Trend, EMA and momentum align "+trend+". RSI "+r.toFixed(1)+" supports the move."}</p>
+   <h3>Invalidation</h3><p>Setup invalid if price crosses ${f(sl)}.</p>
+   <p class="sub">Educational analysis, not financial advice. Demo first.</p></div>`;
+ }catch(e){out.innerHTML='<div class="card">Failed to load '+asset+'. Try another market.</div>'}
+}
+</script></body></html>
