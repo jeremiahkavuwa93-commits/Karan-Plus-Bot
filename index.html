@@ -1,48 +1,28 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karan Plus Bot</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#07090f;color:#fff;padding-bottom:78px}
-#intro{position:fixed;inset:0;background:#07090f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;text-align:center}
-.logo{font-size:58px}.gold{color:#ffc107}.muted{color:#9aa3b2}
-.wrap{padding:18px;max-width:520px;margin:auto}
-.card{background:linear-gradient(145deg,#171d2b,#101522);border:1px solid #2a3042;border-radius:20px;padding:18px;margin:14px 0}
-input{width:100%;padding:15px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#0d111c;color:#fff}
-button{width:100%;padding:16px;border:0;border-radius:14px;background:#ffc107;color:#000;font-weight:900;font-size:17px}
-.stop{background:#ff5252;color:#fff}.buy{color:#00e676}.sell{color:#ff5252}.wait{color:#ffd740}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0d111c;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #2a3042}
-.hidden{display:none}.row{display:flex;justify-content:space-between;align-items:center}
-</style></head><body>
-
-<div id="intro"><div class="logo">🔥</div><h1>KARAN <span class="gold">PLUS</span> BOT</h1>
-<p class="muted">MT5 Real Market<br>Trade Smart. Risk Less.</p><p class="gold">Scanning markets...</p></div>
-
-<div class="wrap">
-<section id="loginPage" class="hidden">
-<h1>Welcome back</h1><p class="muted">Login to Karan Plus Bot</p>
-<div class="card"><input id="user" placeholder="Username">
-<input id="pass" type="password" placeholder="Password">
-<input id="bal" type="number" value="1000" placeholder="Demo balance $">
-<input id="risk" type="number" value="1" placeholder="Risk % per trade">
-<button onclick="login()">LOGIN</button></div></section>
-
-<section id="homePage" class="hidden">
-<div class="row"><h2>KARAN <span class="gold">PLUS</span></h2><span class="gold">● LIVE</span></div>
-<p class="muted" id="hello"></p>
-<div class="card"><p class="muted">Demo Balance</p><h1 id="balShow"></h1>
-<p id="riskShow" class="muted"></p>
-<button id="botBtn" onclick="toggleBot()">▶ START BOT</button>
-<p id="status" class="muted">Status: Stopped</p></div>
-<h3>MT5 Scanner</h3><div id="out"><div class="card">Press START BOT to analyse real market.</div></div>
-</section>
-
-<section id="journalPage" class="hidden"><h2>Journal</h2>
-<div class="card" id="journal">No trades logged yet.<br><br>
-<button onclick="logTrade('WIN')">WIN</button><br><br>
-<button onclick="logTrade('LOSS')">LOSS</button></div></section>
-
-<section id="settingsPage" class="hidden"><h2>Settings</h2>
-<div class="card"><p>Account details saved on this phone.</p>
-<button onclick="logout()">
-  </script></body></html>
+<style>body{margin:0;font-family:Arial;background:#07090f;color:#fff;padding:18px}
+.g{color:#ffc107}.m{color:#9aa3b2}.c{background:#141b2a;border-radius:18px;padding:18px;margin:14px 0}
+input{width:100%;padding:15px;margin:8px 0;border-radius:12px;background:#0d111c;color:#fff;box-sizing:border-box}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#ffc107;font-weight:bold}
+.buy{color:#00e676}.sell{color:#ff5252}.wait{color:#ffd740}.h{display:none}
+#intro{position:fixed;inset:0;background:#07090f;text-align:center;padding-top:35vh}</style></head>
+<body>
+<div id="intro" onclick="hide()"><div style="font-size:60px">🔥</div>
+<h1>KARAN <span class="g">PLUS</span> BOT</h1>
+<p class="m">MT5 Real Market</p><p class="g">Tap to continue</p></div>
+<div id="login" class="h"><h1>Welcome back</h1><div class="c">
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<input id="b" type="number" value="1000"><input id="r" type="number" value="1">
+<button onclick="doLogin()">LOGIN</button></div></div>
+<div id="home" class="h"><h2>KARAN <span class="g">PLUS ● LIVE</span></h2>
+<p class="m" id="hello"></p><div class="c"><p class="m">Demo Balance</p>
+<h1 id="bal"></h1><p class="m" id="risk"></p>
+<button id="btn" onclick="toggle()">▶ START BOT</button>
+<p class="m" id="st">Status: Stopped</p></div>
+<h3>MT5 Scanner</h3><div id="out"><div class="c">Press START BOT</div></div>
+<div class="c"><h3>Journal</h3><p id="j">Wins: 0 • Losses: 0</p>
+<button onclick="log(1)">WIN</button><br><br>
+<button onclick="log(0)">LOSS</button></div></div>
+<script src="bot.js?v=1"></script>
+</body></html>
